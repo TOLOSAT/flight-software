@@ -29,7 +29,7 @@
  */
 void TmRetrieverMain(void)
 {
-    static pus15PacketStoreIndexInfo_t pus15_packet_store_info = {
+    static pus15PacketStoreInfo_t pus15_packet_store_info = {
         .by_time_retrieval_status = PUS15_BY_TIME_RETRIEVAL_DISABLED,
         .id                       = "MAIN",
         .length                   = PUS15_MAXIMUM_PACKET_STORE_LENGTH,
@@ -40,9 +40,14 @@ void TmRetrieverMain(void)
         .write_cursor             = 0u,
     };
 
+    static pus15PacketStoreDataInfo_t pus15_packet_store_data_info = {
+        .nb_data     = 0u,
+        .write_index = 0u,
+    };
+
     static pus15PacketStore_t pus15_packet_store = {
-        .packet_store_info = &pus15_packet_store_info,
-        .data              = { 0 },
+        .packet_store_index_info = &pus15_packet_store_info,
+        .data                    = { 0 },
     };
 
     static pus15Env_t pus15_env = {
