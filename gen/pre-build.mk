@@ -22,13 +22,13 @@ CONF_JSON = $(APPLICATIONS_DIR)/system.json
 
 # List of generated configuration files
 SYS_CONF_SRCS = $(PRE_BUILD_DIR)/tasks_conf.c \
-				$(PRE_BUILD_DIR)/buffers_conf.c \
+				$(PRE_BUILD_DIR)/queues_conf.c \
 				$(PRE_BUILD_DIR)/mutex_conf.c \
 				$(PRE_BUILD_DIR)/fs_conf.c \
 				$(PRE_BUILD_DIR)/timers_conf.c \
 				$(PRE_BUILD_DIR)/callbacks_conf.c
 SYS_CONF_HEADERS = $(PRE_BUILD_DIR)/tasks_conf.h \
-				   $(PRE_BUILD_DIR)/buffers_conf.h \
+				   $(PRE_BUILD_DIR)/queues_conf.h \
 				   $(PRE_BUILD_DIR)/mutex_conf.h \
 				   $(PRE_BUILD_DIR)/fs_conf.h \
 				   $(PRE_BUILD_DIR)/timers_conf.h \
@@ -99,7 +99,7 @@ $(SYS_CONF_FILES) : | $(SYSTEM_CONF_STAMP)
 $(SYSTEM_CONF_STAMP) : $(CONF_JSON) $(SYSTEM_CONF_GENERATOR)
 	@mkdir -p $(@D)
 	@echo "  PY  [applications/generated] tasks_conf.c, tasks_conf.h"
-	@echo "  PY  [applications/generated] buffers_conf.c, buffers_conf.h"
+	@echo "  PY  [applications/generated] queues_conf.c, queues_conf.h"
 	@echo "  PY  [applications/generated] mutex_conf.c, mutex_conf.h"
 	@echo "  PY  [applications/generated] fs_conf.c, fs_conf.h"
 	@echo "  PY  [applications/generated] timers_conf.c, timers_conf.h"

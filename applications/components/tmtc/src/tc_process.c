@@ -59,9 +59,9 @@ void TcProcessMain(void)
             .size = NB_NORMAL_EXECUTION,
             .entries = normal_exec_entries,
         },
-        .buffer_tc            = TC_NORMAL,
-        .buffer_tm            = TM_NORMAL,
-        .buffer_ack           = TM_PUS1,
+        .queue_tc             = TC_NORMAL,
+        .queue_tm             = TM_NORMAL,
+        .queue_ack            = TM_PUS1,
     };
 
     // Initialisation

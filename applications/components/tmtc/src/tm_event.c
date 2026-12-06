@@ -36,9 +36,9 @@ void ReportEvent(severityLevel_t level)
     };
     pusTM_t tm = { 0 };
 
-    // Open PUS 5 buffer
-    deviceNo_t dev_pus5_buffer;
-    return_value = DeviceOpen(&dev_pus5_buffer, DEVICE_TYPE_BUFFER, TM_PUS5);
+    // Open PUS 5 queue
+    deviceNo_t dev_pus5_queue;
+    return_value = DeviceOpen(&dev_pus5_queue, DEVICE_TYPE_QUEUE, TM_PUS5);
 
     if (return_value == RET_SUCCESSFUL)
     {
@@ -47,14 +47,14 @@ void ReportEvent(severityLevel_t level)
 
         if (return_value == RET_SUCCESSFUL)
         {
-            // Write the TM to the buffer
-            return_value = DeviceWrite(dev_pus5_buffer, (data_t)&tm, TM_MAX_SIZE);
+            // Write the TM to the queue
+            return_value = DeviceWrite(dev_pus5_queue, (data_t)&tm, TM_MAX_SIZE);
 
             if (return_value == RET_SUCCESSFUL)
             {
                 taskNo_t tm_sender = NO_TASK;
                 ConsolePrint("TM(%d,%d) has been sent\n", tm.tm_header.service, tm.tm_header.subservice);
-                return_value = DeviceIoctl(dev_pus5_buffer, IOCTL_BUFFER_GET_RECEIVER, &tm_sender, sizeof(taskNo_t));
+                return_value = DeviceIoctl(dev_pus5_queue, IOCTL_QUEUE_GET_RECEIVER, &tm_sender, sizeof(taskNo_t));
                 // Check if a receiver is registered and send signal to the TM sender
                 if ((return_value == RET_SUCCESSFUL) && (tm_sender != NO_TASK))
                 {

@@ -92,7 +92,7 @@
                 "privilege": "TASK_UNPRIVILEGED"
             }
         ],
-        "buffers": [
+        "queues": [
             {
                 "ref": "TC_NORMAL",
                 "sender_ref": "TC_RECEIVER_TASK",

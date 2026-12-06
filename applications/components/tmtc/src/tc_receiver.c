@@ -79,7 +79,7 @@ void TcReceiverMain(void)
         },
         .ref_rx             = PERIPH_UART1,
         .rx_type            = DEVICE_TYPE_PERIPHERAL,
-        .buffer_ack         = TM_PUS1,
+        .queue_ack          = TM_PUS1,
         .rx_buffer       = received_tc_buffer,
         .rx_buffer_size    = TC_RECEIVER_BUFFER_SIZE,
     };
@@ -90,8 +90,8 @@ void TcReceiverMain(void)
             .entries = tc_routing_entries,
         },
         .ref_rx             = TC_DELAYED,
-        .rx_type            = DEVICE_TYPE_BUFFER,
-        .buffer_ack         = TM_PUS1,
+        .rx_type            = DEVICE_TYPE_QUEUE,
+        .queue_ack          = TM_PUS1,
     };
 
     // Initialisation

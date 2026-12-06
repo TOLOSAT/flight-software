@@ -38,8 +38,8 @@ void TmTcHkMain(void)
     };
 
     static pus3Env_t pus3_env = {
-        .hk_table    = { .size = NB_HK, .entries = hk_param_table },
-        .buffer_hktm = TM_PUS3,
+        .hk_table   = { .size = NB_HK, .entries = hk_param_table },
+        .queue_hktm = TM_PUS3,
     };
 
     static pusExecutionTableEntry_t hk_exec_entries[NB_PUS3_EXECUTION] = {
@@ -56,9 +56,9 @@ void TmTcHkMain(void)
             .size = NB_PUS3_EXECUTION,
             .entries = hk_exec_entries,
         },
-        .buffer_tc            = TC_PUS3,
-        .buffer_tm            = TM_PUS3,
-        .buffer_ack           = TM_PUS1,
+        .queue_tc             = TC_PUS3,
+        .queue_tm             = TM_PUS3,
+        .queue_ack            = TM_PUS1,
     };
 
     // Initialisation

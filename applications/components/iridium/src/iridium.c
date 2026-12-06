@@ -60,9 +60,9 @@ void IridiumMain(void)
             .size = NB_PUS193_EXECUTION,
             .entries = pus193_exec_entries,
         },
-        .buffer_tc            = TC_PUS193,
-        .buffer_tm            = TM_PUS193,
-        .buffer_ack           = TM_PUS1,
+        .queue_tc             = TC_PUS193,
+        .queue_tm             = TM_PUS193,
+        .queue_ack            = TM_PUS1,
     };
 
     // Initialisation

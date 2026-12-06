@@ -33,7 +33,7 @@ void TcSchedulerMain(void)
 
     static pus11Env_t pus11_env = {
         .pus11_status       = PUS11_ENABLE,
-        .buffer_delayed_tc  = TC_DELAYED,
+        .queue_delayed_tc   = TC_DELAYED,
         .fil_pus11_schedule = PUS11_SCHED_FILE,
         .fil_pus11_data     = PUS11_DATA_FILE,
     };
@@ -52,9 +52,9 @@ void TcSchedulerMain(void)
             .size = NB_PUS11_EXECUTION,
             .entries = sched_exec_entries,
         },
-        .buffer_tc            = TC_PUS11,
-        .buffer_tm            = NO_BUFFER,
-        .buffer_ack           = TM_PUS1,
+        .queue_tc             = TC_PUS11,
+        .queue_tm             = NO_QUEUE,
+        .queue_ack            = TM_PUS1,
     };
 
     uint32_t kernel_clock_freq_hz = GetTickFreq();

@@ -71,9 +71,9 @@ void ThermalMain(void)
             .size = NB_PUS178_EXECUTION,
             .entries = pus178_exec_entries,
         },
-        .buffer_tc            = TC_PUS178,
-        .buffer_tm            = TM_PUS178,
-        .buffer_ack           = TM_PUS1,
+        .queue_tc             = TC_PUS178,
+        .queue_tm             = TM_PUS178,
+        .queue_ack            = TM_PUS1,
     };
 
     // Sequential initialisation of ds18 driver and pus178
