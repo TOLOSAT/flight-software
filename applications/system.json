@@ -242,12 +242,22 @@
                 "access_mode": "FILE_MODE_CREATE | FILE_MODE_READ"
             },
             {
-                "ref": "PUS11_SCHED_FILE",
+                "ref": "PUS11_SCHED_HI_FILE",
                 "path": "pus/pus11_schedule.bin",
                 "access_mode": "FILE_MODE_CREATE | FILE_MODE_READ | FILE_MODE_WRITE | FILE_MODE_SYNC"
             },
             {
-                "ref": "PUS11_DATA_FILE",
+                "ref": "PUS11_DATA_HI_FILE",
+                "path": "pus/pus11_data.bin",
+                "access_mode": "FILE_MODE_CREATE | FILE_MODE_READ | FILE_MODE_WRITE | FILE_MODE_SYNC"
+            },
+            {
+                "ref": "PUS11_SCHED_LO_FILE",
+                "path": "pus/pus11_schedule.bin",
+                "access_mode": "FILE_MODE_CREATE | FILE_MODE_READ | FILE_MODE_WRITE | FILE_MODE_SYNC"
+            },
+            {
+                "ref": "PUS11_DATA_LO_FILE",
                 "path": "pus/pus11_data.bin",
                 "access_mode": "FILE_MODE_CREATE | FILE_MODE_READ | FILE_MODE_WRITE | FILE_MODE_SYNC"
             }
