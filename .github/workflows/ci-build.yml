@@ -24,16 +24,16 @@ jobs:
         fetch-depth: 1
         token: ${{ secrets.SUBMODULES_TOKEN }}
 
-    - name: Set Up Environment
+    - name: Build development image
+      run: docker build --tag tolosat-devtool:ci .
+
+    - name: Load Default Configuration and Build
       run: |
-        sudo apt-get update
-        sudo apt-get install -y make kconfig-frontends gcc-arm-none-eabi
-
-    - name: Load Default Configuration
-      run: make default_defconfig
-
-    - name: Build default_defconfig
-      run: make build
+        docker run --rm \
+          --volume "$GITHUB_WORKSPACE:/workspace" \
+          --workdir /workspace \
+          tolosat-devtool:ci \
+          /bin/sh -ec 'make default_defconfig && make build'
 
     - name: Save build output as artifact
       if: failure()

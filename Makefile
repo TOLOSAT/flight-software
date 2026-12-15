@@ -36,16 +36,17 @@ print-%:
 ##############################################
 
 # Colors for terminal output
-GREEN = \033[92m
-YELLOW = \033[93m
-RED = \033[91m
-BLUE = \033[94m
+ANSI_ESCAPE := $(shell printf '\033')
+GREEN = $(ANSI_ESCAPE)[92m
+YELLOW = $(ANSI_ESCAPE)[93m
+RED = $(ANSI_ESCAPE)[91m
+BLUE = $(ANSI_ESCAPE)[94m
 
 # Fonts settings
-BOLD = \033[1m
-NORMAL = \033[0m
-ITALIC = \033[3m
-UNDERLINE = \033[4m
+BOLD = $(ANSI_ESCAPE)[1m
+NORMAL = $(ANSI_ESCAPE)[0m
+ITALIC = $(ANSI_ESCAPE)[3m
+UNDERLINE = $(ANSI_ESCAPE)[4m
 
 # Reset effect
-RESET = \033[0m
+RESET = $(ANSI_ESCAPE)[0m

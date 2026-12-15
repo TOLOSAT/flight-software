@@ -24,26 +24,16 @@ jobs:
         fetch-depth: 1
         token: ${{ secrets.SUBMODULES_TOKEN }}
 
-    - name: Set Up Environment
-      run: |
-        sudo apt update
-        sudo apt install -y make
-
-    - name: Install Clang Format 19
-      run: |
-        sudo apt install -y wget curl gnupg
-        echo "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-19 main" | sudo tee /etc/apt/sources.list.d/llvm.list
-        wget -O - https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/llvm.asc
-        sudo apt update
-        sudo apt install -y clang-format-19
-        sudo update-alternatives --install /usr/bin/clang-format clang-format /usr/bin/clang-format-19 100
-        sudo update-alternatives --set clang-format /usr/bin/clang-format-19
-
-    - name: Verify Clang Format Installation
-      run: clang-format --version
+    - name: Build development tools image
+      run: docker build --target devtools --tag tolosat-devtools:ci .
 
     - name: Format Files
-      run: make format
+      run: |
+        docker run --rm \
+          --volume "$GITHUB_WORKSPACE:/workspace" \
+          --workdir /workspace \
+          tolosat-devtools:ci \
+          make format
 
     - name: Check for Uncommitted Changes
       run: |

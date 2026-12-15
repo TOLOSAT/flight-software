@@ -26,12 +26,12 @@ Applications currently expose no public API outside their layer, so their header
 
 Other important directories are:
 
-| Path | Purpose |
-|------|---------|
-| `configs/` | Top-level Kconfig defconfig files. `default_defconfig` is a symbolic link to the default board configuration. |
-| `gen/` | Makefiles, Kconfig descriptions, Doxygen configuration, and verification settings. |
-| `tools/` | Shared TAPAS code-generation, formatting, documentation, debug, and utility tools. |
-| `build/` | Generated files, objects, libraries, build-state descriptions, and final images. This directory is not versioned. |
+| Path       | Purpose                                                                                                           |
+| ---------- | ----------------------------------------------------------------------------------------------------------------- |
+| `configs/` | Top-level Kconfig defconfig files. `default_defconfig` is a symbolic link to the default board configuration.     |
+| `gen/`     | Makefiles, Kconfig descriptions, Doxygen configuration, and verification settings.                                |
+| `tools/`   | Shared TAPAS code-generation, formatting, documentation, debug, and utility tools.                                |
+| `build/`   | Generated files, objects, libraries, build-state descriptions, and final images. This directory is not versioned. |
 
 The kernel, middleware libraries, and shared TAPAS tools are Git submodules. Clone them together with the main repository:
 
@@ -48,7 +48,7 @@ git submodule update --init --recursive
 
 ## Development environment
 
-The supported development environment is the provided Ubuntu 22.04 Docker image. It pins the versions used by CI, including GCC Arm Embedded 10.3.1, Cppcheck 2.7, and clang-format 19.
+The development environment is the Alpine-based image built from the root `Dockerfile` and launched by `run-docker.sh`. It pins Alpine, Arm GNU Toolchain, Cppcheck, clang-format, and QEMU. CI uses the same image for firmware builds, static checks, and formatting.
 
 Start the container in the background:
 
@@ -62,7 +62,7 @@ Then attach a shell:
 ./run-docker.sh --attach
 ```
 
-Use `./run-docker.sh --help` for image update and container management options. Native builds are possible when the same tools are installed, but are not the reference workflow.
+Use `./run-docker.sh --help` for image update and container management options. The launcher builds for the Docker server's native architecture; the Dockerfile supports amd64 and arm64.
 
 ## Configuration and build
 
@@ -86,18 +86,18 @@ Each build domain generates a module-named configuration header under `build/`, 
 
 Common commands are:
 
-| Command | Description |
-|---------|-------------|
-| `make`, `make all`, `make build` | Incrementally build the complete firmware. |
-| `make clean` | Remove the complete `build/` directory. |
-| `make <module>` | Build one module, such as `kernel`, `pus`, `thermal`, or `applications`. |
-| `make <module>-clean` | Clean one module. |
-| `make print-<variable>` | Print an effective Make variable for diagnostics. |
-| `make verif` | Run Cppcheck static analysis. |
-| `make format` | Apply the repository clang-format configuration. |
-| `make doc` | Generate Doxygen documentation under `build/doxygen/`. |
-| `make upload` | Run the upload or emulator flow selected by the configuration. |
-| `make help` | Display the complete target summary. |
+| Command                          | Description                                                              |
+| -------------------------------- | ------------------------------------------------------------------------ |
+| `make`, `make all`, `make build` | Incrementally build the complete firmware.                               |
+| `make clean`                     | Remove the complete `build/` directory.                                  |
+| `make <module>`                  | Build one module, such as `kernel`, `pus`, `thermal`, or `applications`. |
+| `make <module>-clean`            | Clean one module.                                                        |
+| `make print-<variable>`          | Print an effective Make variable for diagnostics.                        |
+| `make verif`                     | Run Cppcheck static analysis.                                            |
+| `make format`                    | Apply the repository clang-format configuration.                         |
+| `make doc`                       | Generate Doxygen documentation under `build/doxygen/`.                   |
+| `make upload`                    | Run the upload or emulator flow selected by the configuration.           |
+| `make help`                      | Display the complete target summary.                                     |
 
 The final ELF and its reports are written to `build/output/`. Static libraries are written to `build/libs/`. Files under `build/state/*.flags` record the effective compiler, flags, include paths, and sources for each build domain; they allow Make to invalidate only the affected archive when build settings change.
 
@@ -124,7 +124,7 @@ their respective licenses.
 ## Documentation
 
 - Generated API documentation: <https://tolosat.github.io/flight-software>
-- Technical note: *TOLOSAT_TN_13_25 – TAPAS Flight Software Architecture and Kernel Description*
+- Technical note: _TOLOSAT_TN_13_25 – TAPAS Flight Software Architecture and Kernel Description_
 - Reference standards: ECSS-E-ST-40C, ECSS-Q-ST-80C, ECSS-E-ST-70-41C, and SAVOIR
 
 ## Maintainers

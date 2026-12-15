@@ -23,20 +23,20 @@ jobs:
         fetch-depth: 1
         token: ${{ secrets.SUBMODULES_TOKEN }}
 
-    - name: Set Up Environment
+    - name: Build development tools image
+      run: docker build --target devtools --tag tolosat-devtools:ci .
+
+    - name: Load Configuration and Run Code-Checking
       run: |
-        sudo apt update
-        sudo apt install -y make cppcheck
-
-    - name: Load Default Configuration
-      run: make default_defconfig
-
-    - name: Run Code-Checking
-      run: make verif
+        docker run --rm \
+          --volume "$GITHUB_WORKSPACE:/workspace" \
+          --workdir /workspace \
+          tolosat-devtools:ci \
+          /bin/sh -ec 'make default_defconfig && make verif'
 
     - name: Save Code-Checking log as artifact
       if: failure()
       uses: actions/upload-artifact@v4
       with:
         name: code-checking-log
-        path: build/code-checking.log
+        path: build/**/code-checking.log
