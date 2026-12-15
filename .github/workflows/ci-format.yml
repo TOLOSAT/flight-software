@@ -1,51 +1,51 @@
 name: CI Format
 
 on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
 
 env:
-  DOCKER_WARNING: no
+    DOCKER_WARNING: no
 
 jobs:
-  format:
-    name: Clang Format
-    runs-on: ubuntu-22.04
+    format:
+        name: Clang Format
+        runs-on: ubuntu-22.04
 
-    steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-      with:
-        submodules: recursive
-        fetch-depth: 1
-        token: ${{ secrets.SUBMODULES_TOKEN }}
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                  submodules: recursive
+                  fetch-depth: 1
+                  token: ${{ secrets.SUBMODULES_TOKEN }}
 
-    - name: Build development tools image
-      run: docker build --target devtools --tag tolosat-devtools:ci .
+            - name: Build development tools image
+              run: docker build --target devtools --tag tolosat-devtools:ci .
 
-    - name: Format Files
-      run: |
-        docker run --rm \
-          --volume "$GITHUB_WORKSPACE:/workspace" \
-          --workdir /workspace \
-          tolosat-devtools:ci \
-          make format
+            - name: Format Files
+              run: |
+                  docker run --rm \
+                    --volume "$GITHUB_WORKSPACE:/workspace" \
+                    --workdir /workspace \
+                    tolosat-devtools:ci \
+                    make format
 
-    - name: Check for Uncommitted Changes
-      run: |
-        if git diff --quiet --exit-code; then
-          echo "All files are properly formatted."
-          exit 0
-        fi
-        echo "::error ::Formatting required. Run make format locally and commit the result."
-        echo ""
-        echo "Summary of files that need formatting:"
-        git status --short
-        echo "::group::Formatted diff"
-        git --no-pager diff
-        echo "::endgroup::"
-        exit 1
+            - name: Check for Uncommitted Changes
+              run: |
+                  if git diff --quiet --exit-code; then
+                    echo "All files are properly formatted."
+                    exit 0
+                  fi
+                  echo "::error ::Formatting required. Run make format locally and commit the result."
+                  echo ""
+                  echo "Summary of files that need formatting:"
+                  git status --short
+                  echo "::group::Formatted diff"
+                  git --no-pager diff
+                  echo "::endgroup::"
+                  exit 1

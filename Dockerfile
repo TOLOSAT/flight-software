@@ -15,6 +15,7 @@ ENV DOCKER_WARNING=no
 ENV PATH="/usr/lib/llvm19/bin:${PATH}"
 
 RUN apk add --no-cache \
+    'bash=5.2.37-r0' \
     'build-base=0.5-r3' \
     'ca-certificates=20261020-r0' \
     'cmake=3.31.7-r1' \
